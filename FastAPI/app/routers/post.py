@@ -10,8 +10,11 @@ router = APIRouter(
 )
 
 @router.get("/",response_model=List[schemas.Post])
-def gets_posts(db: Session = Depends(get_db), current_user: int = Depends(oauth2.get_current_user)):
-    posts = db.query(models.Post).filter(models.Post.owner_id == current_user.id).all()
+def gets_posts(db: Session = Depends(get_db), current_user: int = Depends(oauth2.get_current_user),
+    limit: int = 10):
+    print(limit)
+   # posts = db.query(models.Post).filter(models.Post.owner_id == current_user.id).all()
+    posts = db.query(models.Post).limit(limit).all()
     return posts
         
 @router.get("/")
@@ -53,6 +56,9 @@ def get_post(id: int, db: Session = Depends(get_db), current_user: int = Depends
                             detail=f"Post with id: {id} was not found")
         # response.status_code = status.HTTP_404_NOT_FOUND
         # return {'message':f"Post with id: {id} was not found"}
+    if post.owner_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+        detail=f"Not authorized to perform reqested action")
     print(post)
     return post
 

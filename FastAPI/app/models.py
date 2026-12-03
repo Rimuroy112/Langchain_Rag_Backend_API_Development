@@ -1,6 +1,7 @@
 from .database import Base
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
 from sqlalchemy.sql.expression import text
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql.sqltypes import TIMESTAMP
 
 class Post(Base):
@@ -12,6 +13,7 @@ class Post(Base):
     published = Column(Boolean,server_default='TRUE',nullable=False)
     created_at = Column(TIMESTAMP(timezone=True),nullable=False,server_default=text('now()'))
     owner_id = Column(Integer, ForeignKey("users.id",ondelete="CASCADE"),nullable=False)
+    owner = relationship("Users")
 
 class Users(Base):
     __tablename__= "users"
