@@ -2,6 +2,8 @@ from pydantic import BaseModel,EmailStr
 from typing import Optional
 from datetime import datetime
 
+from pydantic.types import conint
+
 class PostBase(BaseModel):
     title: str
     content: str
@@ -43,3 +45,7 @@ class token(BaseModel):
 
 class TokenData(BaseModel):
     id: Optional[int] = None
+
+class Vote(BaseModel):
+    post_id: int
+    dir: conint(le=1)
